@@ -185,15 +185,15 @@ Key hyperparameters in `config.py`:
 
 ```python
 # Data
-NUM_CHANNELS = 10           # 9 AIA + 1 HMI
-RESIZE = (256, 512)         # Spatial resize
-SPLIT_STRATEGY = 'noaa'     # or 'time'
+NUM_CHANNELS = 10  # 9 AIA + 1 HMI
+RESIZE = (256, 512)  # Spatial resize
+SPLIT_STRATEGY = "noaa"  # or 'time'
 
 # Model
 SPATIAL_FEATURE_DIM = 512
 TEMPORAL_NUM_LAYERS = 4
 TEMPORAL_NUM_HEADS = 8
-TEMPORAL_POOLING = 'mean'
+TEMPORAL_POOLING = "mean"
 PRETRAINED_SPATIAL = True
 
 # Training
@@ -215,19 +215,15 @@ Two splitting strategies are available to prevent data leakage:
 ### 1. NOAA-based (Recommended)
 Groups samples by NOAA Active Region number to ensure the same AR never appears in multiple splits:
 ```python
-split_data = get_split(manifest, strategy='noaa', train_frac=0.7, val_frac=0.15, seed=42)
-train_df = split_data['train_df']
+split_data = get_split(manifest, strategy="noaa", train_frac=0.7, val_frac=0.15, seed=42)
+train_df = split_data["train_df"]
 ```
 
 ### 2. Time-based
 Splits by year for temporal validation (simulates operational deployment):
 ```python
 split_data = get_split(
-    manifest,
-    strategy='time',
-    train_years=[2011, 2017, 2018, 2019, 2020],
-    val_years=[2021],
-    test_years=[2022]
+    manifest, strategy="time", train_years=[2011, 2017, 2018, 2019, 2020], val_years=[2021], test_years=[2022]
 )
 ```
 
@@ -276,13 +272,13 @@ from arccnet.models.timeseries import (
 )
 
 # Build manifest
-manifest = build_dataset('/path/to/data')
+manifest = build_dataset("/path/to/data")
 
 # Split data
-split_data = get_split(manifest, strategy='noaa')
+split_data = get_split(manifest, strategy="noaa")
 
 # Create dataset
-dataset = SDOTimeseriesDataset(split_data['train_df'], split='train', augment=True)
+dataset = SDOTimeseriesDataset(split_data["train_df"], split="train", augment=True)
 
 # Create model
 model = FlareForecaster(
@@ -293,6 +289,7 @@ model = FlareForecaster(
 
 # Forward pass
 import torch
+
 x = torch.randn(2, 6, 10, 256, 512)  # (B, T, C, H, W)
 logits = model(x)  # (B, NUM_CLASSES) for multiclass
 probs = model.predict_proba(x)  # (B, NUM_CLASSES) in [0, 1]
